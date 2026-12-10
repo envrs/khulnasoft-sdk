@@ -21,7 +21,7 @@ dependencies = [
     "python-multipart>=0.0.20",
     "typing_extensions>=4.0.0",
     "khulnasoft-headers>=0.6.0",
-    "khulnasoft-internal-core>=0.2.0,<0.3.0",
+    "khulnasoft-internal-core>=0.2.0,<0.4.0",
     "khulnasoft-oidc>=0.6.0",
 ]
 
