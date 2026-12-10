@@ -24,12 +24,15 @@ members = [
     "khulnasoft-connect",
     "khulnasoft-django-tasks",
     "khulnasoft-dramatiq",
+    "khulnasoft-drives",
     "khulnasoft-headers",
     "khulnasoft-internal-core",
     "khulnasoft-internal-telemetry",
     "khulnasoft-oidc",
+    "khulnasoft-proxy",
     "khulnasoft-queue",
     "khulnasoft-sandbox",
+    "khulnasoft-schedules",
     "khulnasoft-workflow",
 ]
 
@@ -1371,6 +1374,26 @@ requires-dist = [
 ]
 
 [[package]]
+name = "khulnasoft-drives"
+source = { editable = "src/khulnasoft-drives" }
+dependencies = [
+    { name = "anyio" },
+    { name = "httpx2" },
+    { name = "khulnasoft-internal-core" },
+    { name = "khulnasoft-oidc" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "anyio", specifier = ">=4.11.0,<5" },
+    { name = "httpx2", specifier = ">=2" },
+    { name = "khulnasoft-internal-core", editable = "src/khulnasoft-internal-core" },
+    { name = "khulnasoft-oidc", editable = "src/khulnasoft-oidc" },
+    { name = "pydantic", specifier = ">=2.7.0,<3" },
+]
+
+[[package]]
 name = "khulnasoft-headers"
 source = { editable = "src/khulnasoft-headers" }
 
@@ -1429,6 +1452,16 @@ requires-dist = [
 provides-extras = ["verify"]
 
 [[package]]
+name = "khulnasoft-proxy"
+source = { editable = "src/khulnasoft-proxy" }
+dependencies = [
+    { name = "starlette" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "starlette", specifier = ">=0.33,<2" }]
+
+[[package]]
 name = "khulnasoft-queue"
 source = { editable = "src/khulnasoft-queue" }
 dependencies = [
@@ -1473,6 +1506,7 @@ source = { editable = "src/khulnasoft-sandbox" }
 dependencies = [
     { name = "anyio" },
     { name = "httpx2" },
+    { name = "khulnasoft-drives" },
     { name = "khulnasoft-internal-core" },
     { name = "khulnasoft-oidc" },
     { name = "pydantic" },
@@ -1482,9 +1516,30 @@ dependencies = [
 requires-dist = [
     { name = "anyio", specifier = ">=4.0.0,<5" },
     { name = "httpx2", specifier = ">=2" },
+    { name = "khulnasoft-drives", editable = "src/khulnasoft-drives" },
     { name = "khulnasoft-internal-core", editable = "src/khulnasoft-internal-core" },
     { name = "khulnasoft-oidc", editable = "src/khulnasoft-oidc" },
     { name = "pydantic", specifier = ">=2.7.0,<3" },
+]
+
+[[package]]
+name = "khulnasoft-schedules"
+source = { editable = "src/khulnasoft-schedules" }
+dependencies = [
+    { name = "anyio" },
+    { name = "httpx2" },
+    { name = "khulnasoft-internal-core" },
+    { name = "khulnasoft-oidc" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "anyio", specifier = ">=4.11.0,<5" },
+    { name = "httpx2", specifier = ">=2" },
+    { name = "khulnasoft-internal-core", editable = "src/khulnasoft-internal-core" },
+    { name = "khulnasoft-oidc", editable = "src/khulnasoft-oidc" },
+    { name = "pydantic", specifier = ">=2.12.0,<3" },
 ]
 
 [[package]]

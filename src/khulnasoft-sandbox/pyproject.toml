@@ -20,6 +20,7 @@ path = "_khulnasoft_hatch_build.py"
 
 [tool.khulnasoft.release.dependencies]
 dependencies = [
+    "khulnasoft-drives>=0.2.0,<0.3.0",
     "khulnasoft-internal-core>=0.2.0,<0.4.0",
     "khulnasoft-oidc>=0.6.0",
     "anyio>=4.0.0,<5",
@@ -28,6 +29,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
+khulnasoft-drives = { workspace = true }
 khulnasoft-internal-core = { workspace = true }
 khulnasoft-oidc = { workspace = true }
 

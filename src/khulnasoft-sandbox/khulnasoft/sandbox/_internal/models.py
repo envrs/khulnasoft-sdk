@@ -7,7 +7,7 @@ from enum import IntEnum
 from pathlib import PurePosixPath
 from subprocess import CalledProcessError
 from types import MappingProxyType
-from typing import Any, Final, Literal, Protocol, TypeVar, cast
+from typing import Any, Final, Literal, TypeVar, cast
 
 from pydantic import (
     BaseModel,
@@ -19,6 +19,13 @@ from pydantic import (
 
 from khulnasoft._internal.core.polyfills import StrEnum
 from khulnasoft._internal.core.time import SECOND, coerce_duration, to_ms_int
+from khulnasoft.drives import (
+    DriveHandle as DriveHandle,
+    DriveMount,
+    DriveMountMode,
+    DriveReference,
+    DriveSnapshotHandle,
+)
 
 JSONValue = PydanticJsonValue
 JSONObject = dict[str, JSONValue]
@@ -575,48 +582,16 @@ class DirectoryEntry:
     kind: Literal["file", "directory", "symlink", "other"]
 
 
-class DriveHandle(Protocol):
-    @property
-    def name(self) -> str: ...
-
-    @property
-    def project_id(self) -> str: ...
-
-    @property
-    def region(self) -> str: ...
-
-
-DriveReference = str | DriveHandle
-
-
-DriveMountMode = Literal["snapshot", "read-write"]
-
-
-@dataclass(frozen=True, slots=True)
-class DriveMount:
-    """Configure how a Drive is mounted in a sandbox."""
-
-    drive: DriveReference
-    mode: DriveMountMode = "read-write"
-
-    def __post_init__(self) -> None:
-        if self.mode not in {"snapshot", "read-write"}:
-            raise ValueError("Drive mount mode must be 'snapshot' or 'read-write'")
-
-    def to_api_dict(self) -> JSONObject:
-        name = self.drive if isinstance(self.drive, str) else self.drive.name
-        return {"drive": name, "mode": self.mode}
-
-
 @dataclass(frozen=True, slots=True)
 class SandboxMount:
     """Drive mount returned as part of a sandbox's actual configuration."""
 
     drive: str
     mode: DriveMountMode
+    snapshot: str | None = None
 
 
-DriveMountInput = DriveMount | DriveReference
+DriveMountInput = DriveMount | DriveSnapshotHandle | DriveReference
 _RemotePathT = TypeVar("_RemotePathT", bound=RemotePath)
 DriveMountsInput = Mapping[_RemotePathT, DriveMountInput]
 _RESERVED_DRIVE_MOUNT_PATHS = frozenset({"/run/cell", "/run/khulnasoft/share"})
@@ -668,22 +643,41 @@ def _serialize_drive_mounts[RemotePathT: RemotePath](
         raise ValueError("Drive mount paths cannot overlap")
 
     serialized: dict[str, JSONObject] = {}
-    drive_names: set[str] = set()
+    seen_mounts: set[tuple[str, str | None]] = set()
     drive_regions: set[str] = set()
     for path, (_, value) in zip(paths, mount_entries, strict=True):
-        mount = value if isinstance(value, DriveMount) else DriveMount(value)
-        drive = mount.drive
-        name = drive if isinstance(drive, str) else drive.name
-        if name in drive_names:
-            raise ValueError(f"Drive {name!r} can be mounted only once")
-        drive_names.add(name)
-        if not isinstance(drive, str):
-            if project_id.startswith("prj_") and drive.project_id != project_id:
+        if isinstance(value, DriveMount):
+            mount = value
+            drive = mount.drive
+            name = drive if isinstance(drive, str) else drive.name
+            source_project_id = None if isinstance(drive, str) else drive.project_id
+            source_region = None if isinstance(drive, str) else drive.region
+        elif isinstance(value, DriveSnapshotHandle):
+            mount = DriveMount(value.drive_name, mode="snapshot", snapshot=value.name)
+            name = value.drive_name
+            source_project_id = value.project_id
+            source_region = value.region
+        else:
+            mount = DriveMount(value)
+            drive = mount.drive
+            name = drive if isinstance(drive, str) else drive.name
+            source_project_id = None if isinstance(drive, str) else drive.project_id
+            source_region = None if isinstance(drive, str) else drive.region
+
+        mount_key = (name, mount.snapshot)
+        if mount_key in seen_mounts:
+            if mount.snapshot is None:
+                raise ValueError(f"Drive {name!r} can be mounted only once")
+            raise ValueError(f"Drive snapshot {name!r}/{mount.snapshot!r} can be mounted only once")
+        seen_mounts.add(mount_key)
+        if source_project_id is not None:
+            if project_id.startswith("prj_") and source_project_id != project_id:
                 raise ValueError(
-                    f"Drive {drive.name!r} belongs to project {drive.project_id!r}, "
+                    f"Drive {name!r} belongs to project {source_project_id!r}, "
                     f"not sandbox project {project_id!r}"
                 )
-            drive_regions.add(drive.region)
+        if source_region is not None:
+            drive_regions.add(source_region)
         serialized[str(path)] = mount.to_api_dict()
 
     if len(drive_regions) > 1:
