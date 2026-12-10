@@ -7,7 +7,7 @@ name = "khulnasoft"
 dynamic = ["version", "dependencies"]
 description = "Python SDK for Khulnasoft"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE", "LICENSE.*"]
 
@@ -30,6 +30,7 @@ dependencies = [
     "khulnasoft-queue>=0.6.0",
     "khulnasoft-sandbox>=0.2.0",
     "khulnasoft-workflow>=0.9.0",
+    "modelsdotdev>=0.2026",
 ]
 
 [project.scripts]

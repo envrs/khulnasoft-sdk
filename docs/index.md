@@ -33,7 +33,7 @@ pip install khulnasoft-ai khulnasoft-blob khulnasoft-cache
 
 ## Requirements
 
-Python 3.10 or later (Python 3.12+ for `khulnasoft.ai` due to PEP 695 syntax).
+Python 3.12 or later (Python 3.12+ for `khulnasoft.ai` due to PEP 695 syntax).
 
 ## Development
 
