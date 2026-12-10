@@ -11,7 +11,7 @@ from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass
 from datetime import timedelta
 from types import TracebackType
-from typing import Any, Final, TypeAlias, cast, final
+from typing import Any, Final, cast, final
 
 import anyio
 import httpx2 as httpx
@@ -21,15 +21,15 @@ from khulnasoft._internal.core.http._compat import is_async_http_client
 from khulnasoft._internal.core.polyfills import StrEnum
 from khulnasoft._internal.core.time import to_seconds_float
 
-PrimitiveData: TypeAlias = str | int | float | bool | None
-HeaderTypes: TypeAlias = (
+PrimitiveData = str | int | float | bool | None
+HeaderTypes = (
     httpx.Headers
     | Mapping[str, str]
     | Mapping[bytes, bytes]
     | Sequence[tuple[str, str]]
     | Sequence[tuple[bytes, bytes]]
 )
-QueryParamTypes: TypeAlias = (
+QueryParamTypes = (
     httpx.QueryParams
     | Mapping[str, PrimitiveData | Sequence[PrimitiveData]]
     | list[tuple[str, PrimitiveData]]
@@ -72,7 +72,7 @@ class _NoTimeout:
 
 
 NO_TIMEOUT: Final = _NoTimeout()
-RequestTimeout: TypeAlias = timedelta | _NoTimeout | None
+RequestTimeout = timedelta | _NoTimeout | None
 
 
 class ReadResponsePolicy(StrEnum):

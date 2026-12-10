@@ -86,9 +86,7 @@ def extract_approvals(
     approvals: list[ApprovalResponse] = []
     for ui_msg in ui_messages_list:
         for part in ui_msg.parts:
-            if not isinstance(
-                part, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart
-            ):
+            if not isinstance(part, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart):
                 continue
             if (
                 part.state == "approval-responded"

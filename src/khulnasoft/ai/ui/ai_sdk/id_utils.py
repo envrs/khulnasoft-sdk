@@ -76,9 +76,7 @@ def _restore_message_ids(
     if len(source.part_ids) == len(message.parts):
         updates["parts"] = [
             part.model_copy(update={"id": part_id})
-            for part, part_id in zip(
-                message.parts, source.part_ids, strict=True
-            )
+            for part, part_id in zip(message.parts, source.part_ids, strict=True)
         ]
 
     return message.model_copy(update=updates)

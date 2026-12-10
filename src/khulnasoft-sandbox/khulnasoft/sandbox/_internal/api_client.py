@@ -884,7 +884,9 @@ def _drop_none(data: Mapping[str, JSONValue | None]) -> JSONObject:
     return {key: value for key, value in data.items() if value is not None}
 
 
-def _validate_response(model: type[ResponseModelT], data: JSONObject) -> ResponseModelT:
+def _validate_response[ResponseModelT: BaseModel](
+    model: type[ResponseModelT], data: JSONObject
+) -> ResponseModelT:
     try:
         return model.model_validate(data)
     except ValidationError as exc:

@@ -100,9 +100,7 @@ class UIToolInvocationPart(pydantic.BaseModel):
     args: dict[str, Any] = pydantic.Field(default_factory=dict)
     state: UIToolInvocationState = "input-available"
     result: Any | None = None
-    provider_executed: bool | None = pydantic.Field(
-        default=None, alias="providerExecuted"
-    )
+    provider_executed: bool | None = pydantic.Field(default=None, alias="providerExecuted")
 
 
 class UIStepStartPart(pydantic.BaseModel):
@@ -126,9 +124,7 @@ class UIToolApproval(pydantic.BaseModel):
     id: str
     approved: bool | None = None
     reason: str | None = None
-    is_automatic: bool | None = pydantic.Field(
-        default=None, alias="isAutomatic"
-    )
+    is_automatic: bool | None = pydantic.Field(default=None, alias="isAutomatic")
 
 
 class UIToolPart(pydantic.BaseModel):
@@ -150,18 +146,14 @@ class UIToolPart(pydantic.BaseModel):
     raw_input: Any | None = pydantic.Field(default=None, alias="rawInput")
     error_text: str | None = pydantic.Field(default=None, alias="errorText")
     approval: UIToolApproval | None = None
-    provider_executed: bool | None = pydantic.Field(
-        default=None, alias="providerExecuted"
-    )
+    provider_executed: bool | None = pydantic.Field(default=None, alias="providerExecuted")
     call_provider_metadata: dict[str, Any] | None = pydantic.Field(
         default=None, alias="callProviderMetadata"
     )
     result_provider_metadata: dict[str, Any] | None = pydantic.Field(
         default=None, alias="resultProviderMetadata"
     )
-    tool_metadata: dict[str, Any] | None = pydantic.Field(
-        default=None, alias="toolMetadata"
-    )
+    tool_metadata: dict[str, Any] | None = pydantic.Field(default=None, alias="toolMetadata")
     preliminary: bool | None = None
     title: str | None = None
 
@@ -190,18 +182,14 @@ class UIDynamicToolPart(pydantic.BaseModel):
     raw_input: Any | None = pydantic.Field(default=None, alias="rawInput")
     error_text: str | None = pydantic.Field(default=None, alias="errorText")
     approval: UIToolApproval | None = None
-    provider_executed: bool | None = pydantic.Field(
-        default=None, alias="providerExecuted"
-    )
+    provider_executed: bool | None = pydantic.Field(default=None, alias="providerExecuted")
     call_provider_metadata: dict[str, Any] | None = pydantic.Field(
         default=None, alias="callProviderMetadata"
     )
     result_provider_metadata: dict[str, Any] | None = pydantic.Field(
         default=None, alias="resultProviderMetadata"
     )
-    tool_metadata: dict[str, Any] | None = pydantic.Field(
-        default=None, alias="toolMetadata"
-    )
+    tool_metadata: dict[str, Any] | None = pydantic.Field(default=None, alias="toolMetadata")
     preliminary: bool | None = None
     title: str | None = None
 
@@ -340,9 +328,7 @@ class UIMessage(pydantic.BaseModel):
 
     model_config = _UI_MODEL_CONFIG
 
-    id: str = pydantic.Field(
-        default_factory=lambda: messages_.generate_id("msg")
-    )
+    id: str = pydantic.Field(default_factory=lambda: messages_.generate_id("msg"))
     role: Literal["user", "assistant", "system"]
     metadata: Any | None = None
     parts: list[UIMessagePart] = pydantic.Field(default_factory=list)

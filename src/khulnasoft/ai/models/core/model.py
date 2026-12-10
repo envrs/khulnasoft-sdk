@@ -36,9 +36,7 @@ class Model(pydantic.BaseModel):
     provider: base.Provider[Any]
     protocol: base.ProviderProtocol[Any] | None = pydantic.Field(
         default=None,
-        exclude_if=cast(
-            "Callable[[Any], bool]", weakref.proxy(_exclude_if_none)
-        ),
+        exclude_if=cast("Callable[[Any], bool]", weakref.proxy(_exclude_if_none)),
     )
 
     def __repr__(self) -> str:
@@ -80,8 +78,7 @@ def get_model(
         model_id = os.environ.get(_DEFAULT_MODEL_ENV)
         if not model_id:
             raise ConfigurationError(
-                f"{_DEFAULT_MODEL_ENV} must be set when ai.get_model() "
-                "is called without arguments"
+                f"{_DEFAULT_MODEL_ENV} must be set when ai.get_model() is called without arguments"
             )
 
     if not model_id:
@@ -95,12 +92,8 @@ def get_model(
     provider_id = ref.provider_id
     provider_model_id = ref.model_id
 
-    model_info = _modelsdev.get_model_by_id(
-        f"{provider_id}:{provider_model_id}"
-    )
-    model_provider_config = (
-        None if model_info is None else model_info.provider_config
-    )
+    model_info = _modelsdev.get_model_by_id(f"{provider_id}:{provider_model_id}")
+    model_provider_config = None if model_info is None else model_info.provider_config
 
     provider = base.Provider.from_id(
         provider_id,

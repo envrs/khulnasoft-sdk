@@ -7,7 +7,7 @@ from enum import IntEnum
 from pathlib import PurePosixPath
 from subprocess import CalledProcessError
 from types import MappingProxyType
-from typing import Any, Final, Literal, Protocol, TypeAlias, TypeVar, cast
+from typing import Any, Final, Literal, Protocol, TypeVar, cast
 
 from pydantic import (
     BaseModel,
@@ -20,13 +20,13 @@ from pydantic import (
 from khulnasoft._internal.core.polyfills import StrEnum
 from khulnasoft._internal.core.time import SECOND, coerce_duration, to_ms_int
 
-JSONValue: TypeAlias = PydanticJsonValue
-JSONObject: TypeAlias = dict[str, JSONValue]
-PrivateSandboxParameters: TypeAlias = Mapping[str, JSONValue]
+JSONValue = PydanticJsonValue
+JSONObject = dict[str, JSONValue]
+PrivateSandboxParameters = Mapping[str, JSONValue]
 NO_PRIVATE_PARAMETERS: Final[PrivateSandboxParameters] = MappingProxyType({})
-DurationInput: TypeAlias = int | float | timedelta | None
-FailoverRegionsInput: TypeAlias = Iterable[str] | None
-RemotePath: TypeAlias = str | PurePosixPath
+DurationInput = int | float | timedelta | None
+FailoverRegionsInput = Iterable[str] | None
+RemotePath = str | PurePosixPath
 _MIN_SNAPSHOT_EXPIRATION = timedelta(days=1)
 _MAX_SNAPSHOT_EXPIRATION = timedelta(days=365 * 10)
 _ZERO_DELTA = timedelta(0)
@@ -533,7 +533,7 @@ class SnapshotExpiration:
         object.__setattr__(self, "value", normalized)
 
 
-SnapshotExpirationInput: TypeAlias = int | float | timedelta | SnapshotExpiration | None
+SnapshotExpirationInput = int | float | timedelta | SnapshotExpiration | None
 
 
 def _parse_snapshot_expiration(value: object) -> SnapshotExpiration | None:
@@ -586,10 +586,10 @@ class DriveHandle(Protocol):
     def region(self) -> str: ...
 
 
-DriveReference: TypeAlias = str | DriveHandle
+DriveReference = str | DriveHandle
 
 
-DriveMountMode: TypeAlias = Literal["snapshot", "read-write"]
+DriveMountMode = Literal["snapshot", "read-write"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -616,9 +616,9 @@ class SandboxMount:
     mode: DriveMountMode
 
 
-DriveMountInput: TypeAlias = DriveMount | DriveReference
+DriveMountInput = DriveMount | DriveReference
 _RemotePathT = TypeVar("_RemotePathT", bound=RemotePath)
-DriveMountsInput: TypeAlias = Mapping[_RemotePathT, DriveMountInput]
+DriveMountsInput = Mapping[_RemotePathT, DriveMountInput]
 _RESERVED_DRIVE_MOUNT_PATHS = frozenset({"/run/cell", "/run/khulnasoft/share"})
 
 
@@ -644,8 +644,8 @@ def _canonicalize_drive_mount_path(path: RemotePath) -> PurePosixPath:
     return PurePosixPath(canonical)
 
 
-def _serialize_drive_mounts(
-    mounts: DriveMountsInput[_RemotePathT] | None,
+def _serialize_drive_mounts[RemotePathT: RemotePath](
+    mounts: DriveMountsInput[RemotePathT] | None,
     *,
     project_id: str,
     region: str | None,
@@ -826,7 +826,7 @@ class SnapshotSource(_InputModel):
     snapshot_id: str = Field(serialization_alias="snapshotId")
 
 
-SandboxSource: TypeAlias = GitSource | TarballSource | SnapshotSource
+SandboxSource = GitSource | TarballSource | SnapshotSource
 
 
 class SandboxResources(_InputModel):
@@ -864,8 +864,8 @@ class SnapshotRetention(_InputModel):
         return data
 
 
-SnapshotRetentionUpdate: TypeAlias = SnapshotRetention | None | _Omitted
-NetworkIdUpdate: TypeAlias = str | None | _Omitted
+SnapshotRetentionUpdate = SnapshotRetention | None | _Omitted
+NetworkIdUpdate = str | None | _Omitted
 
 
 class TagFilter(_InputModel):
@@ -906,7 +906,7 @@ class SandboxQueryByCurrentSnapshotId(_InputModel):
     sort_order: Literal["asc", "desc"] = "desc"
 
 
-SandboxQuery: TypeAlias = (
+SandboxQuery = (
     SandboxQueryByCreatedAt
     | SandboxQueryByName
     | SandboxQueryByStatusUpdatedAt
@@ -940,7 +940,7 @@ class DriveQueryByName(_InputModel):
     name_prefix: str | None = None
 
 
-DriveQuery: TypeAlias = DriveQueryByCreatedAt | DriveQueryByUpdatedAt | DriveQueryByName
+DriveQuery = DriveQueryByCreatedAt | DriveQueryByUpdatedAt | DriveQueryByName
 
 
 class ProcessLog(BaseModel):

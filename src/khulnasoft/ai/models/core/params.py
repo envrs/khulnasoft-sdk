@@ -345,13 +345,9 @@ class InferenceRequestParams:
     extra_body: Mapping[str, Any] | None = None
     """Extra body arguments to pass to the provider API."""
 
-    def with_temperature(
-        self, temperature: float | ModelProviderDefault
-    ) -> Self:
+    def with_temperature(self, temperature: float | ModelProviderDefault) -> Self:
         temp_sampling_params: SamplerParamsMap = {
-            TemperatureSamplerParams: TemperatureSamplerParams(
-                temperature=temperature
-            )
+            TemperatureSamplerParams: TemperatureSamplerParams(temperature=temperature)
         }
 
         if type(self.sampling) is ModelProviderDefault:
@@ -361,9 +357,7 @@ class InferenceRequestParams:
 
         return dataclasses.replace(self, sampling=sampling)
 
-    def with_reasoning_effort(
-        self, effort: str | ModelProviderDefault | None
-    ) -> Self:
+    def with_reasoning_effort(self, effort: str | ModelProviderDefault | None) -> Self:
         return dataclasses.replace(
             self,
             reasoning=ReasoningParams(effort=effort),

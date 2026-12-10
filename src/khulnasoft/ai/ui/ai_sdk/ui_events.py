@@ -15,9 +15,7 @@ UI_MESSAGE_STREAM_HEADERS = {
 
 # different kinds of stream events expected by the frontend
 
-FinishReason = Literal[
-    "stop", "length", "content-filter", "tool-calls", "error", "other"
-]
+FinishReason = Literal["stop", "length", "content-filter", "tool-calls", "error", "other"]
 
 
 @dataclasses.dataclass
@@ -34,9 +32,7 @@ class UITextStartEvent:
     """Indicates the beginning of a text block."""
 
     id: str
-    type: Literal["text-start"] = dataclasses.field(
-        default="text-start", init=False
-    )
+    type: Literal["text-start"] = dataclasses.field(default="text-start", init=False)
     provider_metadata: dict[str, Any] | None = None
 
 
@@ -46,9 +42,7 @@ class UITextDeltaEvent:
 
     id: str
     delta: str
-    type: Literal["text-delta"] = dataclasses.field(
-        default="text-delta", init=False
-    )
+    type: Literal["text-delta"] = dataclasses.field(default="text-delta", init=False)
     provider_metadata: dict[str, Any] | None = None
 
 
@@ -57,9 +51,7 @@ class UITextEndEvent:
     """Indicates the completion of a text block."""
 
     id: str
-    type: Literal["text-end"] = dataclasses.field(
-        default="text-end", init=False
-    )
+    type: Literal["text-end"] = dataclasses.field(default="text-end", init=False)
     provider_metadata: dict[str, Any] | None = None
 
 
@@ -68,9 +60,7 @@ class UIReasoningStartEvent:
     """Indicates the beginning of a reasoning block."""
 
     id: str
-    type: Literal["reasoning-start"] = dataclasses.field(
-        default="reasoning-start", init=False
-    )
+    type: Literal["reasoning-start"] = dataclasses.field(default="reasoning-start", init=False)
     provider_metadata: dict[str, Any] | None = None
 
 
@@ -80,9 +70,7 @@ class UIReasoningDeltaEvent:
 
     id: str
     delta: str
-    type: Literal["reasoning-delta"] = dataclasses.field(
-        default="reasoning-delta", init=False
-    )
+    type: Literal["reasoning-delta"] = dataclasses.field(default="reasoning-delta", init=False)
     provider_metadata: dict[str, Any] | None = None
 
 
@@ -91,9 +79,7 @@ class UIReasoningEndEvent:
     """Indicates the completion of a reasoning block."""
 
     id: str
-    type: Literal["reasoning-end"] = dataclasses.field(
-        default="reasoning-end", init=False
-    )
+    type: Literal["reasoning-end"] = dataclasses.field(default="reasoning-end", init=False)
     provider_metadata: dict[str, Any] | None = None
 
 
@@ -112,9 +98,7 @@ class UISourceUrlEvent:
 
     source_id: str
     url: str
-    type: Literal["source-url"] = dataclasses.field(
-        default="source-url", init=False
-    )
+    type: Literal["source-url"] = dataclasses.field(default="source-url", init=False)
     title: str | None = None
     provider_metadata: dict[str, Any] | None = None
 
@@ -126,9 +110,7 @@ class UISourceDocumentEvent:
     source_id: str
     media_type: str
     title: str
-    type: Literal["source-document"] = dataclasses.field(
-        default="source-document", init=False
-    )
+    type: Literal["source-document"] = dataclasses.field(default="source-document", init=False)
     filename: str | None = None
     provider_metadata: dict[str, Any] | None = None
 
@@ -149,9 +131,7 @@ class UIReasoningFileEvent:
 
     url: str
     media_type: str
-    type: Literal["reasoning-file"] = dataclasses.field(
-        default="reasoning-file", init=False
-    )
+    type: Literal["reasoning-file"] = dataclasses.field(default="reasoning-file", init=False)
     provider_metadata: dict[str, Any] | None = None
 
 
@@ -183,9 +163,7 @@ class UIToolInputStartEvent:
 
     tool_call_id: str
     tool_name: str
-    type: Literal["tool-input-start"] = dataclasses.field(
-        default="tool-input-start", init=False
-    )
+    type: Literal["tool-input-start"] = dataclasses.field(default="tool-input-start", init=False)
     provider_executed: bool | None = None
     provider_metadata: dict[str, Any] | None = None
     tool_metadata: dict[str, Any] | None = None
@@ -199,9 +177,7 @@ class UIToolInputDeltaEvent:
 
     tool_call_id: str
     input_text_delta: str
-    type: Literal["tool-input-delta"] = dataclasses.field(
-        default="tool-input-delta", init=False
-    )
+    type: Literal["tool-input-delta"] = dataclasses.field(default="tool-input-delta", init=False)
 
 
 @dataclasses.dataclass
@@ -229,9 +205,7 @@ class UIToolInputErrorEvent:
     tool_name: str
     input: Any
     error_text: str
-    type: Literal["tool-input-error"] = dataclasses.field(
-        default="tool-input-error", init=False
-    )
+    type: Literal["tool-input-error"] = dataclasses.field(default="tool-input-error", init=False)
     provider_executed: bool | None = None
     provider_metadata: dict[str, Any] | None = None
     tool_metadata: dict[str, Any] | None = None
@@ -261,9 +235,7 @@ class UIToolOutputErrorEvent:
 
     tool_call_id: str
     error_text: str
-    type: Literal["tool-output-error"] = dataclasses.field(
-        default="tool-output-error", init=False
-    )
+    type: Literal["tool-output-error"] = dataclasses.field(default="tool-output-error", init=False)
     provider_executed: bool | None = None
     provider_metadata: dict[str, Any] | None = None
     tool_metadata: dict[str, Any] | None = None
@@ -310,27 +282,21 @@ class UIToolApprovalResponseEvent:
 class UIStartStepEvent:
     """Indicates the start of a step."""
 
-    type: Literal["start-step"] = dataclasses.field(
-        default="start-step", init=False
-    )
+    type: Literal["start-step"] = dataclasses.field(default="start-step", init=False)
 
 
 @dataclasses.dataclass
 class UIFinishStepEvent:
     """Indicates that a step has been completed."""
 
-    type: Literal["finish-step"] = dataclasses.field(
-        default="finish-step", init=False
-    )
+    type: Literal["finish-step"] = dataclasses.field(default="finish-step", init=False)
 
 
 @dataclasses.dataclass
 class UIResetStepEvent:
     """Removes all message parts received since the current step started."""
 
-    type: Literal["reset-step"] = dataclasses.field(
-        default="reset-step", init=False
-    )
+    type: Literal["reset-step"] = dataclasses.field(default="reset-step", init=False)
 
 
 @dataclasses.dataclass
@@ -355,9 +321,7 @@ class UIMessageMetadataEvent:
     """Contains message metadata."""
 
     message_metadata: Any
-    type: Literal["message-metadata"] = dataclasses.field(
-        default="message-metadata", init=False
-    )
+    type: Literal["message-metadata"] = dataclasses.field(default="message-metadata", init=False)
 
 
 @dataclasses.dataclass

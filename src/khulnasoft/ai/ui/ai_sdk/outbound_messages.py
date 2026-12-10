@@ -72,9 +72,7 @@ def _tool_part_index_by_call_id(
     return {
         ui_part.tool_call_id: idx
         for idx, ui_part in enumerate(ui_parts)
-        if isinstance(
-            ui_part, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart
-        )
+        if isinstance(ui_part, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart)
     }
 
 
@@ -86,9 +84,7 @@ def dedupe_tool_parts(
     tool_index: dict[str, int] = {}
 
     for part in ui_parts:
-        if not isinstance(
-            part, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart
-        ):
+        if not isinstance(part, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart):
             result.append(part)
             continue
 
@@ -99,9 +95,7 @@ def dedupe_tool_parts(
             continue
 
         existing = result[idx]
-        if isinstance(
-            existing, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart
-        ):
+        if isinstance(existing, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart):
             result[idx] = _merge_tool_part(existing, part)
 
     return result
@@ -117,8 +111,7 @@ def bundle_to_wire_output(bundle: messages_.MessageBundle) -> Any:
     The inbound side accepts either shape (see ``_build_result_part``).
     """
     dumped = [
-        m.model_dump(mode="json", exclude_none=True)
-        for m in to_ui_messages(list(bundle.messages))
+        m.model_dump(mode="json", exclude_none=True) for m in to_ui_messages(list(bundle.messages))
     ]
     if not dumped:
         return None
@@ -137,9 +130,7 @@ def _output_view(
     if isinstance(result, messages_.MessageBundle):
         # `None` (empty bundle) becomes `[]` so a completed result still
         # round-trips to an (empty) MessageBundle rather than a null output.
-        return "output-available", {
-            "output": bundle_to_wire_output(result) or []
-        }
+        return "output-available", {"output": bundle_to_wire_output(result) or []}
     if part.is_error:
         text = result if isinstance(result, str) else json.dumps(result)
         return "output-error", {"error_text": text}
@@ -169,9 +160,7 @@ def merge_tool_results(
             case messages_.BuiltinToolReturnPart():
                 tool_call_id = part.tool_call_id
                 updates = {
-                    "state": (
-                        "output-error" if part.is_error else "output-available"
-                    ),
+                    "state": ("output-error" if part.is_error else "output-available"),
                     "provider_executed": True,
                     "result_provider_metadata": part.provider_metadata,
                 }
@@ -187,9 +176,7 @@ def merge_tool_results(
             continue
         idx = idx_opt
         existing = ui_parts[idx]
-        if not isinstance(
-            existing, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart
-        ):
+        if not isinstance(existing, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart):
             continue
         if existing.state == "output-denied":
             continue
@@ -217,9 +204,7 @@ def merge_approval_signals(
         idx = idx_opt
 
         existing = ui_parts[idx]
-        if not isinstance(
-            existing, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart
-        ):
+        if not isinstance(existing, ui_messages.UIToolPart | ui_messages.UIDynamicToolPart):
             continue
 
         updates: dict[str, Any] = {}
@@ -240,9 +225,7 @@ def merge_approval_signals(
             case "resolved":
                 resolution = cast(
                     "dict[str, Any]",
-                    part.resolution
-                    if isinstance(part.resolution, dict)
-                    else {},
+                    part.resolution if isinstance(part.resolution, dict) else {},
                 )
                 updates["approval"] = ui_messages.UIToolApproval.model_validate(
                     {
@@ -323,16 +306,10 @@ def to_ui_parts(parts: list[messages_.Part]) -> list[ui_messages.UIMessagePart]:
                             "type": "dynamic-tool",
                             "toolName": part.tool_name,
                             "toolCallId": part.tool_call_id,
-                            "state": (
-                                "output-error"
-                                if part.is_error
-                                else "output-available"
-                            ),
+                            "state": ("output-error" if part.is_error else "output-available"),
                             "input": None,
                             "output": None if part.is_error else part.result,
-                            "errorText": (
-                                str(part.result) if part.is_error else None
-                            ),
+                            "errorText": (str(part.result) if part.is_error else None),
                             "providerExecuted": True,
                             "resultProviderMetadata": part.provider_metadata,
                         }
@@ -344,9 +321,7 @@ def to_ui_parts(parts: list[messages_.Part]) -> list[ui_messages.UIMessagePart]:
                         {
                             "type": "file",
                             "mediaType": part.media_type,
-                            "url": media.data_to_data_url(
-                                part.data, part.media_type
-                            ),
+                            "url": media.data_to_data_url(part.data, part.media_type),
                             "filename": part.filename,
                             "providerMetadata": part.provider_metadata,
                         }
@@ -387,10 +362,7 @@ def to_ui_messages(
                     "internal",
                 ):
                     current = messages[i]
-                    if (
-                        current.turn_id is not None
-                        and current.turn_id != bubble_id
-                    ):
+                    if current.turn_id is not None and current.turn_id != bubble_id:
                         break
                     source_messages.append(current)
                     match current.role:

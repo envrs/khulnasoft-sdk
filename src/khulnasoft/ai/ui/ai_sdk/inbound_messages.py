@@ -23,9 +23,7 @@ logger = logging.getLogger(__name__)
 
 
 _TOOL_RESULT_STATES: frozenset[str] = frozenset({"output-available"})
-_TOOL_ERROR_STATES: frozenset[str] = frozenset(
-    {"output-error", "output-denied"}
-)
+_TOOL_ERROR_STATES: frozenset[str] = frozenset({"output-error", "output-denied"})
 
 
 def _tool_result_output(
@@ -91,14 +89,10 @@ def _build_result_part(
     elif kind_hint == "messages":
         raw = output if isinstance(output, list) else [output]
         ui_msgs = [
-            m
-            if isinstance(m, ui_messages_.UIMessage)
-            else ui_messages_.UIMessage.model_validate(m)
+            m if isinstance(m, ui_messages_.UIMessage) else ui_messages_.UIMessage.model_validate(m)
             for m in raw
         ]
-        result = MessageBundle(
-            messages=tuple(_parse(ui_msgs, validate_context=validate_context))
-        )
+        result = MessageBundle(messages=tuple(_parse(ui_msgs, validate_context=validate_context)))
         result_kind = "special"
     else:
         result = _normalize_tool_result(output)
@@ -150,11 +144,7 @@ def _normalize_ui_messages(
 
             new_parts.append(part)
 
-        normalized.append(
-            message.model_copy(update={"parts": new_parts})
-            if changed
-            else message
-        )
+        normalized.append(message.model_copy(update={"parts": new_parts}) if changed else message)
     return normalized
 
 
@@ -246,8 +236,7 @@ def _parse(
                 case ui_messages_.UIToolInvocationPart() as inv:
                     tool_args = json.dumps(inv.args) if inv.args else "{}"
                     is_completed = (
-                        inv.state in _TOOL_RESULT_STATES
-                        or inv.state in _TOOL_ERROR_STATES
+                        inv.state in _TOOL_RESULT_STATES or inv.state in _TOOL_ERROR_STATES
                     )
                     is_error = inv.state in _TOOL_ERROR_STATES
                     if inv.provider_executed:
@@ -283,29 +272,19 @@ def _parse(
                                     tool_name=inv.tool_name,
                                     output=inv.result,
                                     is_error=is_error,
-                                    kind_hint=result_kinds.get(
-                                        inv.tool_invocation_id
-                                    ),
+                                    kind_hint=result_kinds.get(inv.tool_invocation_id),
                                     validate_context=validate_context,
                                 )
                             )
 
-                case (
-                    (
-                        ui_messages_.UIToolPart()
-                        | ui_messages_.UIDynamicToolPart()
-                    ) as tp
-                ):
+                case (ui_messages_.UIToolPart() | ui_messages_.UIDynamicToolPart()) as tp:
                     tool_input = (
                         tp.raw_input
                         if tp.state == "output-error" and tp.input is None
                         else tp.input
                     )
                     tool_args = normalize_tool_args(tool_input)
-                    is_completed = (
-                        tp.state in _TOOL_RESULT_STATES
-                        or tp.state in _TOOL_ERROR_STATES
-                    )
+                    is_completed = tp.state in _TOOL_RESULT_STATES or tp.state in _TOOL_ERROR_STATES
                     is_error = tp.state in _TOOL_ERROR_STATES
 
                     if tp.provider_executed:
@@ -338,8 +317,7 @@ def _parse(
                                 result=_tool_result_output(tp),
                                 is_error=is_error,
                                 provider_metadata=(
-                                    tp.result_provider_metadata
-                                    or tp.call_provider_metadata
+                                    tp.result_provider_metadata or tp.call_provider_metadata
                                 ),
                             )
                         )
@@ -355,14 +333,8 @@ def _parse(
                             )
                         )
                         if tp.result_provider_metadata is not None:
-                            tool_result_parts[-1] = tool_result_parts[
-                                -1
-                            ].model_copy(
-                                update={
-                                    "provider_metadata": (
-                                        tp.result_provider_metadata
-                                    )
-                                }
+                            tool_result_parts[-1] = tool_result_parts[-1].model_copy(
+                                update={"provider_metadata": (tp.result_provider_metadata)}
                             )
 
                 case ui_messages_.UIFilePart() as fp:
@@ -439,10 +411,7 @@ def _split_assistant_parts(
 
     split_results: list[messages_.ToolResultPart] = []
     for part in parts:
-        if (
-            isinstance(part, messages_.ToolCallPart)
-            and part.tool_call_id in results_by_id
-        ):
+        if isinstance(part, messages_.ToolCallPart) and part.tool_call_id in results_by_id:
             split_results.append(results_by_id[part.tool_call_id])
 
     if not split_results:
@@ -462,11 +431,7 @@ def _split_assistant_parts(
     seen_tool_call = False
 
     for part in parts:
-        if (
-            seen_tool_call
-            and current_results
-            and not isinstance(part, messages_.ToolCallPart)
-        ):
+        if seen_tool_call and current_results and not isinstance(part, messages_.ToolCallPart):
             messages.append(
                 messages_.Message(
                     role="assistant",
@@ -541,9 +506,7 @@ def to_messages(
     :meth:`Agent.run` block (before iterating the stream) if the run
     should resume from a hook.
     """
-    validate_context = (
-        messages_.tool_context(tools) if tools is not None else None
-    )
+    validate_context = messages_.tool_context(tools) if tools is not None else None
     normalized = _normalize_ui_messages(ui_messages)
     approval_responses = extract_approvals(normalized)
     messages = [

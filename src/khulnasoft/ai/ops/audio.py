@@ -47,9 +47,7 @@ class AudioParams:
     """Speech speed multiplier."""
     language: str | None = None
     """Output language as an ISO 639-1 code, e.g. ``"en"``."""
-    provider_options: Mapping[str, Any] = dataclasses.field(
-        default_factory=dict
-    )
+    provider_options: Mapping[str, Any] = dataclasses.field(default_factory=dict)
     """Provider-specific options, keyed by provider name."""
 
 
@@ -74,9 +72,7 @@ async def generate_audio(
         provider=model.provider.name,
     )
     async with telemetry.span(data) as sp:
-        item = await model.provider.generate_audio(
-            model, prompt, params=params or AudioParams()
-        )
+        item = await model.provider.generate_audio(model, prompt, params=params or AudioParams())
         sp.data.usage = item.usage
         sp.data.output_count = len(item.value)
         if item.warnings:

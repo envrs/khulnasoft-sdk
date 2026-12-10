@@ -6,29 +6,17 @@ Defines the callable :data:`ai_gateway` provider.
 from __future__ import annotations
 
 import os
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, Protocol, cast
+from typing import TYPE_CHECKING, ClassVar, Literal, Protocol, cast
 
 import pydantic
 
 from ... import errors as ai_errors
 from .. import _optional, base
-from . import client as gateway_client
-from . import errors
-from . import protocol as protocol_module
-from .client import errors as client_errors
+from . import client as gateway_client, protocol as protocol_module
 
 if TYPE_CHECKING:
-    from collections.abc import AsyncGenerator, Mapping, Sequence
-    from types import ModuleType
-
     import httpx2 as httpx
-    import modelsdotdev
 
-    from ...models.core import model as model_
-    from ...models.core import params as params_
-    from ...types import events
-    from ...types import messages as messages_
-    from ...types import tools as tools_
 
 _BASE_URL = "https://ai-gateway.vercel.sh/v4/ai"
 _API_KEY_ENV = "AI_GATEWAY_API_KEY"
