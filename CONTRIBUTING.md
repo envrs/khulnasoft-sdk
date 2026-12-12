@@ -126,6 +126,12 @@ Auto-fix formatting and simple lint issues with:
 uv run poe fix
 ```
 
+Format only, without lint fixes, with:
+
+```sh
+uv run poe format
+```
+
 Remove local caches, coverage files, and build artifacts with:
 
 ```sh

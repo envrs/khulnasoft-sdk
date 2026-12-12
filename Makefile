@@ -22,7 +22,7 @@ PKGS ?=
 
 .PHONY: help setup sync sync-all sync-packages sync-dev githooks
 .PHONY: lint lint-zizmor lint-towncrier typecheck typecheck-mypy test test-root
-.PHONY: test-examples test-examples-root coverage qa fix clean
+.PHONY: test-examples test-examples-root coverage qa fix format clean
 .PHONY: check-news-fragments check-new-package-versions type-ignores
 .PHONY: changelog clog release-status release dist build matrix pre-commit pre-push
 
@@ -89,6 +89,9 @@ qa: ## Run lint, typecheck, and tests (fail-fast aggregate)
 
 fix: ## Auto-fix lint issues and reformat (ruff)
 	uv run poe fix $(SCOPE) $(ARGS)
+
+format: ## Run ruff format across the workspace. SCOPE/ARGS forwarded.
+	uv run poe format $(SCOPE) $(ARGS)
 
 # ---------------------------------------------------------------------------
 # Maintenance / release

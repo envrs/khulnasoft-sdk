@@ -217,6 +217,16 @@ args = [
 [tool.poe.tasks.fix-root]
 cmd = "scripts/poe/workspace_poe.py root-task fix-root"
 
+[tool.poe.tasks.format]
+cmd = "scripts/poe/workspace_poe.py workspace format --poe-verbose ${verbose:-false} ${scopes}"
+args = [
+  { name = "verbose", options = ["-v", "--verbose"], type = "boolean" },
+  { name = "scopes", positional = true, multiple = true },
+]
+
+[tool.poe.tasks.format-root]
+cmd = "scripts/poe/workspace_poe.py root-task format-root"
+
 [tool.poe.tasks.pre-commit]
 cmd = "scripts/poe/workspace_poe.py hook pre-commit"
 
