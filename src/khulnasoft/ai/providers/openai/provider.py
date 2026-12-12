@@ -38,8 +38,8 @@ class OpenAICompatibleProvider(base.Provider[OpenAISDKClient]):
 
     handles: ClassVar[tuple[str, ...]] = (
         "openai",
-        "@ai-sdk/openai",
-        "@ai-sdk/openai-compatible",
+        "@ai-toolkit/openai",
+        "@ai-toolkit/openai-compatible",
     )
 
     provider_class_id: Literal["openai-compatible"] = "openai-compatible"

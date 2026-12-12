@@ -1,4 +1,4 @@
-"""Tool approval helpers for AI SDK UI adapters."""
+"""Tool approval helpers for KHULNASOFT AI UI adapters."""
 
 from __future__ import annotations
 

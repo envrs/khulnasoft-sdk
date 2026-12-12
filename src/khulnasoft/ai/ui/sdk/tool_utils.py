@@ -1,4 +1,4 @@
-"""Tool value helpers shared by AI SDK UI adapters."""
+"""Tool value helpers shared by KHULNASOFT AI UI adapters."""
 
 from __future__ import annotations
 

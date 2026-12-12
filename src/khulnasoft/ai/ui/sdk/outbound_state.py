@@ -1,8 +1,8 @@
-"""Stream state machine for AI SDK UI event conversion.
+"""Stream state machine for KHULNASOFT AI UI event conversion.
 
 Contains :class:`_StreamState`, the single-pass state tracker used by
-:func:`khulnasoft.ai.ui.ai_sdk.outbound_stream.to_stream` to convert
-internal agent events into AI SDK UI stream events.
+:func:`khulnasoft.ai.ui.sdk.outbound_stream.to_stream` to convert
+internal agent events into KHULNASOFT AI UI stream events.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def _tool_error_text(part: messages_.ToolResultPart) -> str:
 def _to_wire_output(snapshot: Any) -> Any:
     """Convert an aggregator snapshot to its UI wire representation.
 
-    For ``MessageBundle`` (sub-agent transcripts) this follows the AI SDK
+    For ``MessageBundle`` (sub-agent transcripts) this follows the KHULNASOFT AI
     sub-agent convention -- a single ``UIMessage`` for the common one-bubble
     case, a JSON list only when the transcript spans multiple bubbles -- and
     is paired with a ``toolResultKinds`` ``"messages"`` hint so the inbound
@@ -57,7 +57,7 @@ _FINISH_REASON_TO_UI: dict[str, ui_events.FinishReason] = {
 
 
 def _finish_reason_to_ui(finish_reason: str | None) -> ui_events.FinishReason:
-    """Map an internal finish reason onto the AI SDK UI wire value.
+    """Map an internal finish reason onto the KHULNASOFT AI UI wire value.
 
     Internal events use the OpenTelemetry ``gen_ai`` vocabulary
     (``content_filter``, ``tool_call``) while the UI protocol uses kebab-case
@@ -465,7 +465,7 @@ class _StreamState:
         aggregator factory the tool was declared with.  We instantiate
         the aggregator once per ``tool_call_id`` and use its snapshot
         as the ``output`` of a preliminary ``UIToolOutputAvailableEvent``.
-        The AI SDK supersedes preliminary outputs with the final
+        The KHULNASOFT AI supersedes preliminary outputs with the final
         ``ToolCallResult`` when it arrives.
         """
         out: list[ui_events.UIMessageStreamEvent] = []

@@ -6,7 +6,7 @@
 
     model = ai.get_model("openai/tts-1")
 
-    result = await ai.ops.generate_audio(model, "Hello from the AI SDK!")
+    result = await ai.ops.generate_audio(model, "Hello from the KHULNASOFT AI!")
     result.value  # list[FilePart]
 """
 

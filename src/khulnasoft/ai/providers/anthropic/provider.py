@@ -37,7 +37,7 @@ _ANTHROPIC_VERSION = "2023-06-01"
 class AnthropicCompatibleProvider(base.Provider[AnthropicSDKClient]):
     """Callable provider for Anthropic-compatible APIs."""
 
-    handles: ClassVar[tuple[str, ...]] = ("anthropic", "@ai-sdk/anthropic")
+    handles: ClassVar[tuple[str, ...]] = ("anthropic", "@ai-toolkit/anthropic")
 
     provider_class_id: Literal["anthropic-compatible"] = "anthropic-compatible"
     anthropic_version: str = _ANTHROPIC_VERSION

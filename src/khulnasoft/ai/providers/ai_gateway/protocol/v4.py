@@ -642,7 +642,7 @@ async def transcribe(
         data = audio.data
         media_type = audio.media_type
         # The endpoint only accepts inline base64 (no url input type), so
-        # downloadable URLs are fetched client-side, like the AI SDK does.
+        # downloadable URLs are fetched client-side, like the KHULNASOFT AI does.
         if isinstance(data, str) and types.media.is_downloadable_url(data):
             data, content_type = await models.core.helpers.files.download(data)
             if content_type:

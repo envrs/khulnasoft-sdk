@@ -153,7 +153,7 @@ class UIDataEvent:
 
     @property
     def type(self) -> str:
-        """Wire type for the AI SDK SSE protocol."""
+        """Wire type for the KHULNASOFT AI SSE protocol."""
         return f"data-{self.data_type}"
 
 

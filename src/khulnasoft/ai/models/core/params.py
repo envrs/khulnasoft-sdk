@@ -317,7 +317,7 @@ class InferenceRequestParams:
     Note that not all providers support attaching tags to inference
     requests, and the ones that do might place restrictions on length of
     the tags collections as well as restrictions on individual tag value
-    length.  For example, Vercel AI Gateway limits the number of tags to
+    length.  For example, Khulnasoft AI Gateway limits the number of tags to
     10 and the length of each tag to 64 characters.
     """
 

@@ -13,7 +13,7 @@ from ... import _modelsdev
 from ...errors import ConfigurationError
 from ...providers import base
 
-_DEFAULT_MODEL_ENV = "AI_SDK_DEFAULT_MODEL"
+_DEFAULT_MODEL_ENV = "KHULNASOFT_AI_DEFAULT_MODEL"
 
 
 def _exclude_if_none(v: Any) -> bool:
@@ -62,14 +62,14 @@ def get_model(
             When the provider is omitted, the model is routed through
             KhulnaSoft AI Gateway. Examples: ``"openai:gpt-5"`` or
             ``"anthropic/claude-sonnet-4"``. When omitted, reads
-            ``AI_SDK_DEFAULT_MODEL`` from the environment.
+            ``KHULNASOFT_AI_DEFAULT_MODEL`` from the environment.
         protocol:
             Optional wire-protocol override for this model. When omitted,
             the provider chooses its default protocol.
 
     Raises:
         Raises :class:`ai.ConfigurationError` when ``model_id`` and
-        ``AI_SDK_DEFAULT_MODEL`` is empty or malformed.
+        ``KHULNASOFT_AI_DEFAULT_MODEL`` is empty or malformed.
         Raises a :class:`ai.UnsupportedProviderError` when the provider is
         unrecognized or otherwise unsupported.
 

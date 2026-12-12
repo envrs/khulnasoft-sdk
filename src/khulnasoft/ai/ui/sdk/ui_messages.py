@@ -1,9 +1,9 @@
-"""Pydantic models for parsing AI SDK v6 UI messages.
+"""Pydantic models for parsing KHULNASOFT AI v6 UI messages.
 
-Reference: https://ai-sdk.dev/docs/reference/ai-sdk-core/ui-message
+Reference: https://studio.khulnasoft.com/docs/reference/ai-toolkit-core/ui-message
 
 These can be used directly with FastAPI for automatic request body parsing.
-AI SDK v6 uses a `parts` array instead of legacy `content` string.
+KHULNASOFT AI v6 uses a `parts` array instead of legacy `content` string.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ _UI_MODEL_CONFIG = pydantic.ConfigDict(
 
 
 class UITextPart(pydantic.BaseModel):
-    """Text content part in AI SDK v6 format."""
+    """Text content part in KHULNASOFT AI v6 format."""
 
     model_config = _UI_MODEL_CONFIG
 
@@ -33,9 +33,9 @@ class UITextPart(pydantic.BaseModel):
 
 
 class UIReasoningPart(pydantic.BaseModel):
-    """Reasoning/thinking content part in AI SDK v6 format.
+    """Reasoning/thinking content part in KHULNASOFT AI v6 format.
 
-    Wire shape from the AI SDK frontend is
+    Wire shape from the KHULNASOFT AI frontend is
     ``{type: "reasoning", text, state}``.  ``state`` is
     ``"streaming"`` while the block is open and ``"done"`` once closed;
     we accept it but don't currently route on it.
@@ -63,7 +63,7 @@ class UICustomPart(pydantic.BaseModel):
     )
 
 
-# Tool invocation states in AI SDK v6:
+# Tool invocation states in KHULNASOFT AI v6:
 # - "input-streaming": Tool arguments are being streamed
 # - "input-available": Tool arguments are complete, ready for execution
 # - "approval-requested": Tool requires user approval before execution
@@ -83,13 +83,13 @@ UIToolInvocationState = Literal[
 
 
 class UIToolInvocationPart(pydantic.BaseModel):
-    """Tool invocation part in AI SDK v6 format.
+    """Tool invocation part in KHULNASOFT AI v6 format.
 
-    Note: The AI SDK frontend typically sends tool-{toolName} format instead.
+    Note: The KHULNASOFT AI frontend typically sends tool-{toolName} format instead.
     The legacy type is ``tool-invocation``.
     This model is kept for backwards compatibility.
 
-    Reference: https://ai-sdk.dev/docs/reference/ai-sdk-core/ui-message
+    Reference: https://studio.khulnasoft.com/docs/reference/ai-toolkit-core/ui-message
     """
 
     model_config = _UI_MODEL_CONFIG
@@ -112,7 +112,7 @@ class UIStepStartPart(pydantic.BaseModel):
 
 
 class UIToolApproval(pydantic.BaseModel):
-    """Approval state on a tool part (AI SDK v6 protocol).
+    """Approval state on a tool part (KHULNASOFT AI v6 protocol).
 
     Present when a tool requires user approval before execution.
     ``id`` matches the hook label used by the ToolApproval hook.
@@ -130,7 +130,7 @@ class UIToolApproval(pydantic.BaseModel):
 class UIToolPart(pydantic.BaseModel):
     """Tool part with dynamic type pattern: tool-{toolName}.
 
-    The AI SDK frontend sends tool parts with type like "tool-get_weather"
+    The KHULNASOFT AI frontend sends tool parts with type like "tool-get_weather"
     where the tool name is embedded in the type string.
     """
 
@@ -317,11 +317,11 @@ def _parse_ui_part(part_data: dict[str, Any]) -> UIMessagePart | None:
 
 
 class UIMessage(pydantic.BaseModel):
-    """Message in AI SDK v6 format.
+    """Message in KHULNASOFT AI v6 format.
 
-    Reference: https://ai-sdk.dev/docs/reference/ai-sdk-core/ui-message
+    Reference: https://studio.khulnasoft.com/docs/reference/ai-toolkit-core/ui-message
 
-    To send one to an AI SDK client, dump it with
+    To send one to a KHULNASOFT AI client, dump it with
     ``model_dump(mode="json", exclude_none=True)``: the TS schemas mark
     optional fields ``.optional()``, which rejects ``null``.
     """

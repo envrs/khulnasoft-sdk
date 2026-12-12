@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Any, Self
 if TYPE_CHECKING:
     from ._client import AuthMethod
 
-_KEY_URL = "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%2Fapi-keys"
+_KEY_URL = "https://khulnasoft.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%2Fapi-keys"
 
 
 # ---------------------------------------------------------------------------

@@ -461,7 +461,7 @@ def expand_tool_call(
     ]
 
 
-# AI SDK finish reasons → the framework's finish reasons (the gen_ai
+# KHULNASOFT AI finish reasons → the framework's finish reasons (the gen_ai
 # semconv vocabulary, see ``types.events.StreamEnd``); unmapped values
 # (``other``, ``unknown``) pass through raw.
 FINISH_REASONS: dict[str, str] = {

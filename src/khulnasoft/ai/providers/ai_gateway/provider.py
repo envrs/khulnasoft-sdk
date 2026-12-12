@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     import httpx2 as httpx
 
 
-_BASE_URL = "https://ai-gateway.vercel.sh/v4/ai"
+_BASE_URL = "https://ai-gateway.khulnasoft.sh/v4/ai"
 _API_KEY_ENV = "AI_GATEWAY_API_KEY"
 _KHULNASOFT_ENV = "KHULNASOFT"
 _OIDC_TOKEN_ENV = "KHULNASOFT_OIDC_TOKEN"
@@ -52,7 +52,7 @@ def _get_khulnasoft_oidc_token() -> str:
 class GatewayProvider(base.Provider[gateway_client.GatewayClient]):
     """Provider configuration for the KhulnaSoft AI Gateway."""
 
-    handles: ClassVar[tuple[str, ...]] = ("khulnasoft", "@ai-sdk/gateway")
+    handles: ClassVar[tuple[str, ...]] = ("khulnasoft", "@ai-toolkit/gateway")
 
     provider_class_id: Literal["gateway"] = "gateway"
     name: Literal["ai-gateway"] = "ai-gateway"

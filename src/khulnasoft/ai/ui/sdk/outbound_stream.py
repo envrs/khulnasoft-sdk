@@ -1,4 +1,4 @@
-"""Live event stream conversion for the AI SDK UI protocol.
+"""Live event stream conversion for the KHULNASOFT AI UI protocol.
 
 Public entry points:
 
@@ -49,14 +49,14 @@ def format_sse(event: ui_events.UIMessageStreamEvent) -> str:
 
 
 def format_done_sse() -> str:
-    """Format the AI SDK UI stream termination marker."""
+    """Format the KHULNASOFT AI UI stream termination marker."""
     return "data: [DONE]\n\n"
 
 
 async def to_stream(
     events: AsyncIterable[agent_events_.AgentEvent],
 ) -> AsyncGenerator[ui_events.UIMessageStreamEvent]:
-    """Walk internal events once, emitting AI SDK UI stream events."""
+    """Walk internal events once, emitting KHULNASOFT AI UI stream events."""
     state = _StreamState()
     # The client drops a discarded step's tool parts on reset-step, so
     # any later output for those tool calls would make it error out.
@@ -76,7 +76,7 @@ async def to_stream(
                 for ui_event in state.on_hook(event):
                     yield ui_event
             case agent_events_.RunBlocked():
-                # No AI SDK UI equivalent; hook parts already carry the
+                # No KHULNASOFT AI UI equivalent; hook parts already carry the
                 # deferred-approval state the UI renders.
                 pass
             case agent_events_.Retry():

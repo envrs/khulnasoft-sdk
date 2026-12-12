@@ -1,4 +1,4 @@
-"""Persisted-message conversion for AI SDK UI messages."""
+"""Persisted-message conversion for KHULNASOFT AI UI messages."""
 
 from __future__ import annotations
 
@@ -12,10 +12,10 @@ from .tool_utils import normalize_tool_input
 UIToolLike = ui_messages.UIToolPart | ui_messages.UIDynamicToolPart
 
 # Internal history can contain separate records for one tool call
-# (call, approval, result). AI SDK UI expects one tool part per
+# (call, approval, result). KHULNASOFT AI UI expects one tool part per
 # toolCallId, so later/higher-ranked states update the first part
-# https://ai-sdk.dev/docs/reference/ai-sdk-core/ui-message#tooluipart
-# https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol
+# https://studio.khulnasoft.com/docs/reference/ai-toolkit-core/ui-message#tooluipart
+# https://studio.khulnasoft.com/docs/ai-toolkit-ui/stream-protocol
 
 _TOOL_STATE_RANK: dict[ui_messages.UIToolInvocationState, int] = {
     "input-streaming": 0,
@@ -104,7 +104,7 @@ def dedupe_tool_parts(
 def bundle_to_wire_output(bundle: messages_.MessageBundle) -> Any:
     """Serialize a sub-agent transcript to its UI tool ``output``.
 
-    Follows the AI SDK sub-agent convention of a single ``UIMessage`` for the
+    Follows the KHULNASOFT AI sub-agent convention of a single ``UIMessage`` for the
     common case (one bubble), and only falls back to a JSON list when the
     transcript spans multiple bubbles.  Returns ``None`` for an empty bundle
     so streaming callers can skip emitting until there's something to show.

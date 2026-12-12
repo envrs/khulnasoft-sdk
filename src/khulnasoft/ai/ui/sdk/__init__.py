@@ -1,4 +1,4 @@
-"""AI SDK UI adapter for messages and SSE streams."""
+"""KHULNASOFT AI UI adapter for messages and SSE streams."""
 
 from .approvals import (
     ApprovalResponse,

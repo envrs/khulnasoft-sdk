@@ -1,4 +1,4 @@
-"""Inbound adapter from AI SDK v6 UIMessages to internal messages.
+"""Inbound adapter from KHULNASOFT AI v6 UIMessages to internal messages.
 
 The primary entry point is :func:`to_messages`, which bundles normalization,
 approval extraction, parsing, and pre-registration of approval resolutions.
