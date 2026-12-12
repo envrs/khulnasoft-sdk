@@ -2077,6 +2077,23 @@ version = "4.15.1"
     }
 
 
+def test_minimum_python_version_tracks_lock_floor(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    lock = tmp_path / "uv.lock"
+    lock.write_text(
+        """
+version = 1
+requires-python = ">=3.12"
+""",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(bundle_release, "ROOT", tmp_path)
+    bundle_release._minimum_python_version.cache_clear()  # noqa: SLF001
+
+    assert bundle_release._minimum_python_version() == "3.12"  # noqa: SLF001
+
+
 def test_shared_bundle_package_is_generated(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

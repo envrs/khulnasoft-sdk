@@ -16,6 +16,7 @@ import urllib.error
 import urllib.request
 import zipfile
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -61,16 +62,19 @@ SHARED_VENDORED_LIBS = {
 SHARED_VENDORED_REQUIREMENTS = tuple(SHARED_VENDORED_LIBS.values())
 SHARED_VENDORED_CONSUMERS = {
     "khulnasoft-apscheduler",
+    "khulnasoft-blob",
     "khulnasoft-cache",
     "khulnasoft-celery",
     "khulnasoft-connect",
     "khulnasoft-django-tasks",
+    "khulnasoft-drives",
     "khulnasoft-dramatiq",
     "khulnasoft-internal-core",
     "khulnasoft-internal-telemetry",
     "khulnasoft-oidc",
     "khulnasoft-queue",
     "khulnasoft-sandbox",
+    "khulnasoft-schedules",
 }
 PEER_DEPENDENCIES = {
     "khulnasoft-apscheduler": {"apscheduler"},
@@ -82,7 +86,10 @@ EXTERNAL_DEPENDENCIES = {
     # Pydantic's runtime graph includes the platform-specific pydantic-core
     # extension. Keep the ordinary bounded dependency instead of producing a
     # bundle that contains only Pydantic's Python sources.
+    "khulnasoft-drives": {"pydantic"},
+    "khulnasoft-queue": {"pydantic"},
     "khulnasoft-sandbox": {"pydantic"},
+    "khulnasoft-schedules": {"pydantic"},
     # Same for Pydantic here. `cryptography` needs no entry: it arrives through
     # the `khulnasoft-oidc[verify]` extra rather than this package's own table, and
     # extras are already passed through unvendored.
@@ -96,6 +103,9 @@ EXTERNAL_DEPENDENCIES = {
 UNBUNDLED_PACKAGES = {
     # Workflow is not vendored by anything yet, so we don't need its -bundle
     "khulnasoft-workflow",
+    # Proxy is only used as an explicit dependency of user code, so it has no
+    # need for a -bundle.
+    "khulnasoft-proxy",
 }
 COMMON_DROP_TRANSFORMATIONS = (
     "*.so",
@@ -322,6 +332,12 @@ def _select_lock_version(
         if not markers or any(Marker(marker).evaluate(environment) for marker in markers):
             return version
     raise SystemExit(f"uv.lock has no {name} resolution for the minimum supported Python")
+
+
+@lru_cache(maxsize=1)
+def _minimum_python_version() -> str:
+    data = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    return _minimum_python_marker_environment(data)["python_version"]
 
 
 def _minimum_python_marker_environment(data: dict[str, Any]) -> dict[str, str]:
@@ -566,7 +582,17 @@ def build_bundle_package(package_name: str, *, out_dir: Path, work_dir: Path) ->
     _rewrite_vendor_requirements(plan, generated=generated, wheel_dir=wheel_dir)
     _rewrite_readme(plan, generated)
     _write_vendoring_config(plan, generated)
-    _run(["uvx", "--with=pip", "vendoring", "sync"], cwd=generated)
+    _run(
+        [
+            "uvx",
+            "--python",
+            _minimum_python_version(),
+            "--with=pip",
+            "vendoring",
+            "sync",
+        ],
+        cwd=generated,
+    )
     _preserve_vendored_licenses(plan, generated=generated)
     _rewrite_pyproject(plan, generated)
     _rewrite_nested_vendor_namespace(plan, generated)
