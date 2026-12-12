@@ -1,4 +1,4 @@
-name: Python CI
+name: CI
 
 on:
   push:
@@ -17,6 +17,7 @@ jobs:
     name: lint-test-and-build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: ci
     env:
       UV_PYTHON: "3.12"
       BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
@@ -33,7 +34,7 @@ jobs:
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
 
       - name: Install dependencies
-        run: uv sync --all-packages --frozen --python ${{ env.UV_PYTHON }}
+        run: uv sync --all-packages --frozen --python 3.12
 
       - name: Lint and typecheck
         run: |
@@ -57,7 +58,7 @@ jobs:
           if-no-files-found: error
 
       - name: Build all packages
-        run: make
+        run: uv build --all-packages --no-sources
 
   test-matrix:
     name: test (Python ${{ matrix.python-version }})
@@ -67,7 +68,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.12", "3.13", "3.14"]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -127,8 +128,8 @@ jobs:
       - name: Install dependencies
         run: uv sync --all-packages --frozen --python 3.12
 
-      - name: Audit code with cppcheck
-        run: cppcheck --enable=all --inconclusive --error-exitcode=1 .
+      - name: Audit dependencies
+        run: uv run --frozen pip-audit --skip-editable
 
       - name: Export SBOM
         run: >-

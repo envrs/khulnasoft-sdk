@@ -63,7 +63,6 @@ PY
     exit 0
 fi
 
-cp -R "$PACKAGE_ROOT/tests" "$WORKDIR/tests"
 cp -RL "$PACKAGE_ROOT/tests" "$WORKDIR/tests"
 # Only the repo-local vendored test helpers (for example vendor.respx.plugin)
 # may come from the source tree. The package itself must resolve from the wheel.
@@ -181,8 +180,9 @@ def main() -> int:
         "--asyncio-mode=auto",
         *pytest_filter_for_tests(root),
     ]
-raise SystemExit(main())
-'PY'
+    return pytest.main([str(root / "tests"), *args])
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
-'PY'
+PY

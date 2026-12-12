@@ -21,9 +21,5 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
-      - id: check-added-large-files
-        rev: v5.0.0
       - id: check-toml
-        rev: v5.0.0
       - id: check-added-large-files
-        rev: v5.0.0

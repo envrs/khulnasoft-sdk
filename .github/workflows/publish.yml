@@ -17,7 +17,6 @@ on:
         type: boolean
         default: false
 
-# Top-level permissions are intentionally empty; job-level permissions override this.
 permissions: {}
 
 concurrency:
@@ -46,8 +45,6 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-        with:
-          enable-cache: false
 
       - name: Install dependencies
         run: uv sync --all-packages --frozen --python 3.12
@@ -57,7 +54,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force || false }}
+          BEFORE_SHA: ${{ github.event.before }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
         run: |
           if [ "$EVENT_NAME" = "pull_request" ]; then
@@ -161,7 +158,7 @@ jobs:
       - name: Verify publish
         run: >-
           uv run --frozen python scripts/publish.py publish
-          --plan "$RUNNER_TEMP/plan.json"
+          --plan "$RUNNER_TEMP/build/plan.json"
           --build-dir "$RUNNER_TEMP/build"
           --dry-run
 
@@ -172,14 +169,13 @@ jobs:
       needs.detect.outputs.packages != '[]' &&
       (github.event_name == 'push' ||
       (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
       id-token: write
-    # The 'environment' section specifies the GitHub Environment named 'pypi', which can be used for environment protection rules and secrets when publishing to PyPI.
     environment:
       name: pypi
-      url: https://pypi.org/
-    steps:
       url: https://pypi.org/
     steps:
       - name: Checkout
