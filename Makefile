@@ -35,16 +35,10 @@ help: ## Show this help
 # ---------------------------------------------------------------------------
 
 setup: sync sync-dev githooks ## Install deps, dev group, and git hooks
-sync: ## Sync workspace dependencies (uv sync --all-packages)
+sync: ## Sync all workspace dependencies (including all packages)
 	uv sync --all-packages $(PKGS)
 
-sync-all: ## Alias for sync
-	$(MAKE) sync
-
-sync-packages: ## Sync all workspace packages
-	uv sync --all-packages $(PKGS)
-
-sync-dev: ## Sync including dev dependency group (default in this repo)
+sync-dev: ## Sync all workspace dependencies including the dev group
 	uv sync --all-packages --group dev $(PKGS)
 
 githooks: ## Install repo-local git hooks
